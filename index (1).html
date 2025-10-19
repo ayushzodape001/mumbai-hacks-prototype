@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinBridge | Connecting Talent with Public Service</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom colors based on the logo (Blue/Teal) */
+        .color-primary { --tw-bg-opacity: 1; background-color: #3b82f6; } /* Blue 500 */
+        .color-secondary { --tw-bg-opacity: 1; background-color: #10b981; } /* Emerald 500 */
+        .text-primary { color: #3b82f6; }
+        .text-secondary { color: #10b981; }
+        .bg-gradient-bridge {
+            background-image: linear-gradient(to right, #3b82f6, #10b981);
+        }
+        /* Custom styles for the chat bubble */
+        .chat-bubble-ai {
+            background-color: #e0f2f1; /* Teal 100 */
+            border-bottom: 4px solid #10b981; /* Secondary color for accent */
+        }
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Branding -->
+                <div class="flex-shrink-0 flex items-center">
+                    <div class="flex items-center space-x-2">
+                        <!-- Stylized Logo Representation -->
+                        <div class="flex items-center">
+                            <svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4m-4-4H4"/>
+                            </svg>
+                            <span class="text-3xl font-extrabold tracking-tight text-gray-800">Fin<span class="text-secondary">Bridge</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-primary transition duration-150 ease-in-out font-medium">Features</a>
+                    <a href="#ai-assistant" class="text-gray-600 hover:text-primary transition duration-150 ease-in-out font-medium">Assistant</a>
+                    <a href="#workers" class="text-gray-600 hover:text-primary transition duration-150 ease-in-out font-medium">For Gig Workers</a>
+                    <a href="#government" class="text-gray-600 hover:text-primary transition duration-150 ease-in-out font-medium">For Government</a>
+                </div>
+
+                <!-- Call to Action Button -->
+                <div class="hidden md:block">
+                    <button class="bg-gradient-bridge text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:shadow-lg transform hover:scale-[1.02] transition duration-300">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-16 pb-24 lg:pt-24 lg:pb-32 bg-gray-100 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gray-900 mb-6 leading-tight">
+                The <span class="text-primary">FinBridge</span> to Fiscal Health
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-10">
+                Seamlessly connect government financial projects and procurement with vetted, specialized gig workers. Accelerate fiscal health and compliance with on-demand talent.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#workers" class="color-primary text-white font-bold py-3 px-8 rounded-xl shadow-xl hover:bg-blue-600 transform hover:-translate-y-0.5 transition duration-300">
+                    I'm a Gig Worker
+                </a>
+                <a href="#government" class="bg-white text-primary border border-primary font-bold py-3 px-8 rounded-xl shadow-md hover:bg-blue-50 transform hover:-translate-y-0.5 transition duration-300">
+                    I'm a Government Agency
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Key Features Section (Updated with Finance Focus) -->
+    <section id="features" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-semibold text-secondary uppercase tracking-widest mb-2">Key Features</h2>
+                <h3 class="text-4xl font-bold text-gray-800">Designed for Financial Clarity and Compliance</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+
+                <!-- Feature 1: Income & Expense Analysis -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary hover:shadow-2xl transition duration-300">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <!-- Icon: Trend Up/Down for Analysis -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8l-4 4-2-2m4-2H8m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">💸 Income & Expense Analysis</h4>
+                    <p class="text-gray-600">
+                        Automatically tracks and categorizes transactions from multiple work and personal sources, providing a clear financial overview.
+                    </p>
+                </div>
+
+                <!-- Feature 2: Smart Budgeting -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-secondary hover:shadow-2xl transition duration-300">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <!-- Icon: Bar Chart for Budgeting -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11V3m0 16v-6m-4 6V5m8 14v-4m-6 4H6m12 0h-4m-12 0v-4M8 21v-4"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">📊 Smart Budgeting</h4>
+                    <p class="text-gray-600">
+                        Uses AI to suggest personalized budgets and savings targets based on past spending patterns and variable income streams.
+                    </p>
+                </div>
+
+                <!-- Feature 3: Voice-based AI Assistant (New) -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary hover:shadow-2xl transition duration-300">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <!-- Icon: Microphone for Voice Assistant -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7v1m-7-1v-1a7 7 0 017-7V4a7 7 0 017 7z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">🎙️ Voice-based AI Assistant</h4>
+                    <p class="text-gray-600 mb-4">
+                        Get quick answers to complex financial queries, tax questions, and budget updates using a secure, voice-activated assistant.
+                    </p>
+                    <a href="#ai-assistant" class="text-primary font-semibold hover:text-blue-700 transition duration-150">
+                        Explore Demo &rarr;
+                    </a>
+                </div>
+
+                <!-- Feature 4: Digital Wallet Integration (New) -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-secondary hover:shadow-2xl transition duration-300">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <!-- Icon: Wallet for Digital Integration -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">💳 Digital Wallet Integration</h4>
+                    <p class="text-gray-600">
+                        Seamlessly integrates with major digital wallets (like Paytm and GPay) to track transactions and simplify payments.
+                    </p>
+                </div>
+
+                <!-- Feature 5: Multilingual Support (New) -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary hover:shadow-2xl transition duration-300">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <!-- Icon: Globe for Multilingual Support -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h2m14 0h2M12 21V3M7 7l10 10M7 17l10-10"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">🌐 Multilingual Support</h4>
+                    <p class="text-gray-600">
+                        The platform and AI assistant offer comprehensive support in multiple languages, ensuring inclusivity for a diverse user base.
+                    </p>
+                </div>
+
+                <!-- Feature 6: Secure & Private (Moved from Feature 3) -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-secondary hover:shadow-2xl transition duration-300">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <!-- Icon: Lock for Security -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-4a2 2 0 00-2-2H6a2 2 0 00-2 2v4a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v3h8z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">🔐 Secure & Private</h4>
+                    <p class="text-gray-600">
+                        Data encryption ensures user privacy and security at every stage. We handle sensitive financial information with strict confidentiality.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gemini AI Assistant Interactive Demo -->
+    <section id="ai-assistant" class="py-20 lg:py-28 bg-gray-100 border-t border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Powered by Gemini AI</h2>
+                <h3 class="text-4xl font-bold text-gray-800">The FinBridge AI Assistant Demo ✨</h3>
+                <p class="text-lg text-gray-600 mt-3">Ask any financial, tax, or compliance question for a grounded, spoken answer.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <!-- Chat Log -->
+                <div id="chat-log" class="space-y-6 max-h-96 overflow-y-auto mb-6 p-2 rounded-lg bg-gray-50 border border-gray-200">
+                    <div class="flex justify-start">
+                        <div class="chat-bubble-ai max-w-lg p-4 rounded-xl shadow-md">
+                            <p class="text-sm font-semibold text-secondary mb-1">FinBridge Assistant</p>
+                            <p class="text-gray-800">Hello! I'm your financial compliance assistant. Ask me about tax deductions for gig workers, smart budgeting, or the latest government procurement rules.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <form id="assistant-form" class="flex space-x-3">
+                    <input type="text" id="user-query" placeholder="e.g., What are the current tax rules for self-employed in the Netherlands?"
+                           class="flex-1 p-3 border border-gray-300 rounded-xl focus:ring-primary focus:border-primary transition duration-150" required>
+                    <button type="submit" id="submit-button"
+                            class="color-primary text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:bg-blue-600 transition duration-300 flex items-center justify-center">
+                        Ask
+                    </button>
+                </form>
+
+                <!-- Status and Audio Player Area -->
+                <div class="mt-4 flex flex-col space-y-2">
+                    <div id="status-message" class="text-sm text-gray-600 h-6"></div>
+                    <div id="audio-player-container" class="hidden">
+                        <audio id="tts-player" controls class="w-full rounded-lg shadow-inner"></audio>
+                    </div>
+                    <div id="source-links" class="text-xs text-gray-500 mt-2 space-y-1"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <hr class="max-w-7xl mx-auto border-gray-200">
+
+    <!-- Worker Focused Section (Updated with Finance Focus) -->
+    <section id="workers" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <h2 class="text-xs font-semibold text-secondary uppercase tracking-widest mb-2">For Gig Workers</h2>
+                <h3 class="text-4xl font-bold text-gray-800 mb-6">Gain Financial Clarity and Stability</h3>
+                <p class="text-lg text-gray-600 mb-6">
+                    Tired of financial uncertainty? **FinBridge** offers exclusive tools for managing income from government and tech gigs. Gain financial clarity, handle tax compliance easily, and secure your financial future while working on impactful projects.
+                </p>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span>Automated tax estimation and reminders.</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span>Smart savings and investment strategies.</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span>Focus on work, not confusing spreadsheets.</span>
+                    </li>
+                </ul>
+                <button class="mt-8 color-primary text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-blue-600 transition duration-300">
+                    Join the Talent Network
+                </button>
+            </div>
+            <div class="order-1 md:order-2">
+                <!-- Placeholder image/graphic for Gig Workers -->
+                <div class="bg-gray-100 p-12 rounded-xl shadow-inner border border-gray-300">
+                    <p class="text-gray-500 text-center text-xl">
+                        [Graphic: Icon of a digital ledger or dashboard]
+                    </p>
+                    <div class="w-3/4 mx-auto mt-4 h-4 bg-primary/20 rounded-full"></div>
+                    <div class="w-1/2 mx-auto mt-2 h-4 bg-secondary/20 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Government Focused Section (Updated with Finance Focus) -->
+    <section id="government" class="py-20 lg:py-28 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-1">
+                <!-- Placeholder image/graphic for Government -->
+                <div class="bg-white p-12 rounded-xl shadow-inner border border-gray-300">
+                    <p class="text-gray-500 text-center text-xl">
+                        [Graphic: Icon of a compliance check mark]
+                    </p>
+                    <div class="w-3/4 mx-auto mt-4 h-4 bg-secondary/20 rounded-full"></div>
+                    <div class="w-1/2 mx-auto mt-2 h-4 bg-primary/20 rounded-full"></div>
+                </div>
+            </div>
+            <div class="order-2">
+                <h2 class="text-xs font-semibold text-primary uppercase tracking-widest mb-2">For Government Agencies</h2>
+                <h3 class="text-4xl font-bold text-gray-800 mb-6">Access Verified Financial Expertise</h3>
+                <p class="text-lg text-gray-600 mb-6">
+                    Government financial management demands compliance and rapid deployment of solutions. **FinBridge** provides immediate access to specialized financial and compliance gig workers, bypassing lengthy traditional procurement cycles.
+                </p>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span>Reduce procurement time from months to days.</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span>Access expertise in specialized fiscal and audit fields.</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span>Guaranteed contractor vetting and compliance history.</span>
+                    </li>
+                </ul>
+                <button class="mt-8 bg-white text-primary border border-primary font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-blue-50 transition duration-300">
+                    Post a Project
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="bg-gradient-bridge py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-extrabold text-white mb-4">Ready to Build the Future?</h2>
+            <p class="text-xl text-white opacity-90 mb-8">
+                Whether you're a skilled financial expert or an agency needing compliant, specialized help, FinBridge is your solution.
+            </p>
+            <a href="#workers" class="bg-white text-gray-900 font-bold py-3 px-10 rounded-xl shadow-2xl hover:bg-gray-100 transform hover:scale-105 transition duration-300">
+                Start Connecting Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 border-b pb-8 border-gray-700">
+                <!-- Branding -->
+                <div>
+                    <h4 class="text-3xl font-extrabold tracking-tight mb-4">Fin<span class="text-secondary">Bridge</span></h4>
+                    <p class="text-gray-400 text-sm">Bridging talent, transforming public service.</p>
+                </div>
+                <!-- Links 1 -->
+                <div>
+                    <h5 class="text-lg font-semibold mb-4 text-primary">Platform</h5>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#features" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#workers" class="hover:text-white transition">For Gig Workers</a></li>
+                        <li><a href="#government" class="hover:text-white transition">For Government</a></li>
+                    </ul>
+                </div>
+                <!-- Links 2 -->
+                <div>
+                    <h5 class="text-lg font-semibold mb-4 text-primary">Company</h5>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Press</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h5 class="text-lg font-semibold mb-4 text-primary">Support</h5>
+                    <p class="text-gray-400 text-sm">Email: support@finbridge.com</p>
+                    <p class="text-gray-400 text-sm mt-1">Phone: (555) 123-4567</p>
+                    <div class="flex space-x-4 mt-4">
+                        <!-- Simple Social Icons -->
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.541-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.768 7 2.456v6.779z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.254 6.307c-.718.318-1.488.531-2.296.626.828-.496 1.464-1.282 1.767-2.215-.776.463-1.636.797-2.553.977-.732-.78-1.777-1.266-2.932-1.266-2.214 0-4.013 1.83-4.013 4.079 0 .319.035.629.1.928-3.336-.172-6.299-1.802-8.282-4.275-.345.597-.544 1.294-.544 2.036 0 1.411.704 2.664 1.777 3.398-.654-.022-1.268-.205-1.805-.495v.05c0 1.98 1.408 3.636 3.279 4.01-.342.095-.702.146-1.076.146-.265 0-.52-.027-.768-.076.518 1.657 2.029 2.862 3.816 2.895-1.398 1.102-3.161 1.759-5.087 1.759-.331 0-.659-.021-.98-.058 1.807 1.164 3.955 1.845 6.273 1.845 7.525 0 11.642-6.398 11.642-11.939 0-.181-.004-.361-.012-.538.799-.58 1.49-1.3 2.04-2.124z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-4 text-center text-gray-500 text-sm">
+                &copy; 2024 FinBridge. All rights reserved. Built for the Hackathon.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Gemini API integration and TTS -->
+    <script>
+        // Polyfill for crypto.randomUUID for broader compatibility
+        window.crypto = window.crypto || window.msCrypto;
+
+        // --- Core Gemini API Functions ---
+
+        /**
+         * Converts a Base64 string to an ArrayBuffer.
+         * @param {string} base64 The base64 string.
+         * @returns {ArrayBuffer}
+         */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        /**
+         * Converts raw 16-bit signed PCM audio data to a WAV Blob.
+         * @param {Int16Array} pcm16 Raw PCM data.
+         * @param {number} sampleRate Audio sample rate.
+         * @returns {Blob} The WAV audio Blob.
+         */
+        function pcmToWav(pcm16, sampleRate) {
+            const numChannels = 1;
+            const bytesPerSample = 2;
+            const buffer = new ArrayBuffer(44 + pcm16.length * bytesPerSample);
+            const view = new DataView(buffer);
+
+            /* RIFF identifier */
+            view.setUint32(0, 0x52494646, false); // 'RIFF'
+            /* file length */
+            view.setUint32(4, 36 + pcm16.length * bytesPerSample, true);
+            /* RIFF type */
+            view.setUint32(8, 0x57415645, false); // 'WAVE'
+
+            /* format chunk identifier */
+            view.setUint32(12, 0x666d7420, false); // 'fmt '
+            /* format chunk length */
+            view.setUint32(16, 16, true);
+            /* sample format (1 = PCM) */
+            view.setUint16(20, 1, true);
+            /* channel count */
+            view.setUint16(22, numChannels, true);
+            /* sample rate */
+            view.setUint32(24, sampleRate, true);
+            /* byte rate (sample rate * block align) */
+            view.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
+            /* block align (channels * bytes per sample) */
+            view.setUint16(32, numChannels * bytesPerSample, true);
+            /* bits per sample */
+            view.setUint16(34, 16, true);
+
+            /* data chunk identifier */
+            view.setUint32(36, 0x64617461, false); // 'data'
+            /* data chunk length */
+            view.setUint32(40, pcm16.length * bytesPerSample, true);
+
+            // Write the PCM data
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * bytesPerSample, pcm16[i], true);
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+
+        /**
+         * Fetches a grounded text response and its corresponding TTS audio from Gemini.
+         * Uses exponential backoff for retries.
+         * @param {string} prompt The user's query.
+         * @returns {Promise<{text: string, sources: Array<{uri: string, title: string}>, audioData: string, mimeType: string}>}
+         */
+        async function fetchGeminiResponse(prompt) {
+            const apiKey = ""; // Canvas environment provides this if empty
+            
+            // 1. Fetch Grounded Text Response (gemini-2.5-flash-preview-09-2025)
+            const textModel = 'gemini-2.5-flash-preview-09-2025';
+            const textApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${textModel}:generateContent?key=${apiKey}`;
+
+            const textPayload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: "You are a world-class financial and government compliance assistant named FinBridge. Provide a concise, clear, and professional response to the user's query. Base your answer on the latest available web data." }]
+                },
+            };
+
+            let textResult = await retryFetch(textApiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(textPayload)
+            });
+
+            const text = textResult.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't get a clear financial answer right now. Please try again or rephrase your question.";
+            
+            let sources = [];
+            const groundingMetadata = textResult.candidates?.[0]?.groundingMetadata;
+            if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                sources = groundingMetadata.groundingAttributions
+                    .map(attribution => ({
+                        uri: attribution.web?.uri,
+                        title: attribution.web?.title,
+                    }))
+                    .filter(source => source.uri && source.title);
+            }
+
+            // 2. Fetch TTS Audio (gemini-2.5-flash-preview-tts)
+            const ttsModel = 'gemini-2.5-flash-preview-tts';
+            const ttsApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
+
+            const ttsPayload = {
+                contents: [{ parts: [{ text: text }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Kore" } // A firm, clear voice
+                        }
+                    }
+                }
+            };
+
+            let ttsResult = await retryFetch(ttsApiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(ttsPayload)
+            });
+            
+            const part = ttsResult?.candidates?.[0]?.content?.parts?.[0];
+            const audioData = part?.inlineData?.data;
+            const mimeType = part?.inlineData?.mimeType;
+
+
+            return { text, sources, audioData, mimeType };
+        }
+        
+        // Helper for exponential backoff
+        async function retryFetch(url, options, maxRetries = 5) {
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    return response.json();
+                } catch (error) {
+                    if (attempt === maxRetries - 1) throw error;
+                    const delay = Math.pow(2, attempt) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        // --- UI Logic and Event Handling ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('assistant-form');
+            const queryInput = document.getElementById('user-query');
+            const chatLog = document.getElementById('chat-log');
+            const submitButton = document.getElementById('submit-button');
+            const statusMessage = document.getElementById('status-message');
+            const playerContainer = document.getElementById('audio-player-container');
+            const ttsPlayer = document.getElementById('tts-player');
+            const sourceLinks = document.getElementById('source-links');
+
+            // Function to display user message
+            function appendUserMessage(message) {
+                const userBubble = `
+                    <div class="flex justify-end">
+                        <div class="bg-primary text-white max-w-lg p-4 rounded-xl shadow-md">
+                            ${message}
+                        </div>
+                    </div>
+                `;
+                chatLog.innerHTML += userBubble;
+                chatLog.scrollTop = chatLog.scrollHeight;
+            }
+
+            // Function to display AI response
+            function appendAiResponse(text, sources) {
+                const aiBubble = document.createElement('div');
+                aiBubble.className = 'flex justify-start';
+                aiBubble.innerHTML = `
+                    <div class="chat-bubble-ai max-w-xl p-4 rounded-xl shadow-md">
+                        <p class="text-sm font-semibold text-secondary mb-1">FinBridge Assistant</p>
+                        <p class="text-gray-800 whitespace-pre-wrap">${text}</p>
+                    </div>
+                `;
+                chatLog.appendChild(aiBubble);
+                chatLog.scrollTop = chatLog.scrollHeight;
+
+                sourceLinks.innerHTML = '';
+                if (sources.length > 0) {
+                    const sourceList = document.createElement('div');
+                    sourceList.className = 'text-xs text-gray-500 mt-2 space-y-1';
+                    sourceList.innerHTML += '<p class="font-bold text-gray-700">Sources:</p>';
+
+                    sources.slice(0, 3).forEach((source, index) => {
+                        sourceList.innerHTML += `<p>${index + 1}. <a href="${source.uri}" target="_blank" class="text-primary hover:underline">${source.title || source.uri}</a></p>`;
+                    });
+                    sourceLinks.appendChild(sourceList);
+                }
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const query = queryInput.value.trim();
+                if (!query) return;
+
+                appendUserMessage(query);
+                queryInput.value = '';
+                
+                // Reset state
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<div class="loading-spinner"></div>';
+                statusMessage.innerHTML = 'Getting grounded response and generating audio...';
+                playerContainer.classList.add('hidden');
+                ttsPlayer.src = '';
+                sourceLinks.innerHTML = '';
+
+                try {
+                    const response = await fetchGeminiResponse(query);
+                    
+                    // 1. Display Text Response and Sources
+                    appendAiResponse(response.text, response.sources);
+                    
+                    // 2. Process and Play Audio
+                    if (response.audioData && response.mimeType) {
+                        const mimeMatch = response.mimeType.match(/rate=(\d+)/);
+                        const sampleRate = mimeMatch ? parseInt(mimeMatch[1], 10) : 24000;
+                        
+                        const pcmData = base64ToArrayBuffer(response.audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+                        
+                        ttsPlayer.src = audioUrl;
+                        playerContainer.classList.remove('hidden');
+                        statusMessage.innerHTML = 'Response received. Audio is ready to play.';
+                        ttsPlayer.play(); // Auto-play the audio
+                    } else {
+                        statusMessage.innerHTML = 'Response received. Could not generate audio.';
+                        playerContainer.classList.add('hidden');
+                    }
+
+                } catch (error) {
+                    console.error('Gemini API Error:', error);
+                    statusMessage.innerHTML = `<span class="text-red-600">Error: Failed to fetch response. Please try a simpler query.</span>`;
+                    appendAiResponse("I apologize, I encountered a technical error while processing your request. Please try again.", []);
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = 'Ask';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
